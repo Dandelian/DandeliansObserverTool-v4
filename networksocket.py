@@ -95,7 +95,9 @@ class NetworkSocket():
             self.main.fakePause()
 
         if id == 'killBanners':
-            replayApi.send('127.0.0.1', 'render', {'banners': False})
+            if (str)(message).lower().__contains__("true"):
+                replayApi.send('127.0.0.1', 'render', {'banners': True})
+            else: replayApi.send('127.0.0.1', 'render', {'banners': False})
 
 
     def changeConfig(self, param, data):

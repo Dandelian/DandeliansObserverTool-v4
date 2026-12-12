@@ -89,6 +89,8 @@ class Replay():
         if k == config['fakePauseKey']:
             self.mainWindow.fakePause()
         if k == config['killBannersKey']:
+            replayApi.send('127.0.0.1', 'render', {'banners': True})
+            time.sleep(1)
             replayApi.send('127.0.0.1', 'render', {'banners': False})
         if k == config['syncBattlecraftHUD']:
             self.bcHud()
