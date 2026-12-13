@@ -98,7 +98,16 @@ class NetworkSocket():
             if (str)(message).lower().__contains__("true"):
                 replayApi.send('127.0.0.1', 'render', {'banners': True})
             else: replayApi.send('127.0.0.1', 'render', {'banners': False})
+        
+        if id == 'fogOfWar':
+            if (str)(message).lower().__contains__("true"):
+                replayApi.send('127.0.0.1', 'render', {'fogOfWar': True})
+            else: replayApi.send('127.0.0.1', 'render', {'fogOfWar': False})
 
+        if id == 'depthOfField':
+            if (str)(message).lower().__contains__("true"):
+                replayApi.send('127.0.0.1', 'render', {'depthOfFieldEnabled': True})
+            else: replayApi.send('127.0.0.1', 'render', {'depthOfFieldEnabled': False})
 
     def changeConfig(self, param, data):
         logger.info("Keybinds: Set " + param + " to " + str(data))
